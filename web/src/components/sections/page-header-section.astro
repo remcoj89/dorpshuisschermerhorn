@@ -1,0 +1,35 @@
+---
+interface Props {
+  breadcrumb?: { label: string; href?: string }[] | null;
+  eyebrow?: string;
+  title: string;
+  intro?: string[];
+  link?: { label: string; href: string };
+}
+
+const { breadcrumb, eyebrow, title, intro = [], link } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="container">
+    {
+      breadcrumb && (
+        <nav class="breadcrumb" aria-label="Kruimelpad">
+          <ol>
+            {breadcrumb.map((crumb) =>
+              crumb.href ? (
+                <li><a href={crumb.href}>{crumb.label}</a></li>
+              ) : (
+                <li aria-current="page">{crumb.label}</li>
+              )
+            )}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {intro.map((paragraph) => <p>{paragraph}</p>)}
+    {link && <p><a href={link.href}>{link.label}</a></p>}
+  </div>
+</header>

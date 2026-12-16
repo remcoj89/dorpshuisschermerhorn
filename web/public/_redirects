@@ -1,0 +1,10 @@
+# Old static-site URLs (e.g. on the talentenkaart QR code) → new clean URLs
+/index.html                  /                        301
+/over-ons.html               /over-ons/               301
+/vrijwilligers.html          /vrijwilligers/          301
+/talentenkaart.html          /talentenkaart/          301
+/anbi.html                   /anbi/                   301
+/beleidsplan.html            /beleidsplan/            301
+/statuten.html               /statuten/               301
+/brainstorm-2026-2035.html   /brainstorm-2026-2035/   301
+/privacyverklaring.html      /privacyverklaring/      301

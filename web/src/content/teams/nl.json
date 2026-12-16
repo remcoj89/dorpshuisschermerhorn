@@ -1,0 +1,215 @@
+{
+  "teams": [
+    {
+      "naam": "Gebouw & Techniek",
+      "omschrijving": "Hoe zorgen we nu én straks voor een fijn, veilig en goed functionerend dorpshuis?",
+      "tags": [
+        "Bouwteam",
+        "Beheer & onderhoud",
+        "Installaties",
+        "Schilderwerk"
+      ],
+      "taken": [
+        {
+          "titel": "Nu: Bouwteam (verbouw en nieuwbouw)",
+          "items": [
+            "planning & coördinatie",
+            "uitvoering begeleiden",
+            "installaties, zoals elektra, ventilatie en verwarming",
+            "schilderwerk",
+            "tegelwerk",
+            "inrichting & aanpassingen"
+          ]
+        },
+        {
+          "titel": "Straks: Beheer & Onderhoud",
+          "items": [
+            "onderhoud & reparaties",
+            "technische klusjes",
+            "veiligheid & keuringen",
+            "energie & duurzaamheid",
+            "gebouwbeheer",
+            "storingen oplossen",
+            "voorzieningen beheren, zoals apparatuur, meubilair en verlichting",
+            "buitenruimte: tuin, terrein en parkeergelegenheid",
+            "samenwerken met andere teams"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Projectteam",
+      "omschrijving": "Hoe zorgen we dat concrete projecten goed worden voorbereid, uitgevoerd en afgerond?",
+      "tags": [
+        "Biljartkelder",
+        "Keuken inrichten",
+        "Huiskamer inrichten",
+        "Schilderproject",
+        "Financiën, fondsen & sponsoring"
+      ],
+      "taken": [
+        {
+          "items": [
+            "plannen & coördineren",
+            "projectbegroting",
+            "schilderwerk voorbereiden",
+            "keuken tegelen",
+            "inkopen",
+            "schilders en vrijwilligers organiseren",
+            "vrijwilligers & vakmensen verbinden",
+            "subsidies & fondsen",
+            "sponsoring",
+            "offertes & leveranciers",
+            "materiaalkeuze",
+            "uitvoering begeleiden",
+            "voortgang bewaken",
+            "afstemmen met andere teams",
+            "afronden & opleveren"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Gastvrijheid & Horeca",
+      "omschrijving": "Samen zorgen we voor een warm en gastvrij dorpshuis.",
+      "tags": [
+        "Bar",
+        "Keuken",
+        "Horeca-organisatie",
+        "Evenementen & bijeenkomsten",
+        "Sfeer & beleving"
+      ],
+      "taken": [
+        {
+          "items": [
+            "ontvangst & gastvrijheid",
+            "catering & maaltijden",
+            "koffie, thee & lekkers",
+            "voorraad & inkoop",
+            "dranken & assortiment",
+            "vrijwilligers aansturen",
+            "werkroosters & bezetting",
+            "gastvrije inrichting",
+            "speciale activiteiten & thema’s",
+            "service & kwaliteit",
+            "duurzaam en bewust werken"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Activiteiten & Netwerk",
+      "omschrijving": "Samen zorgen we voor een levendig dorpshuis.",
+      "tags": [
+        "Evenementen",
+        "Netwerk",
+        "Activiteitenkalender",
+        "Voor jong en oud"
+      ],
+      "taken": [
+        {
+          "items": [
+            "activiteiten organiseren",
+            "lezingen & workshops",
+            "culturele activiteiten",
+            "muziek & optredens",
+            "sport & beweging",
+            "themabijeenkomsten",
+            "ontmoeting en verbinding",
+            "samenwerken in het dorp",
+            "contact met verenigingen en organisaties",
+            "dorpsbrede initiatieven",
+            "betrokkenheid in de buurt",
+            "nieuwe ideeën zijn welkom"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Communicatieteam",
+      "omschrijving": "Hoe zorgen we dat iedereen weet wat er gebeurt?",
+      "tags": [
+        "Website",
+        "Nieuwsbrief",
+        "Sociale media",
+        "Activiteitenkalender",
+        "Flyers & posters"
+      ],
+      "taken": [
+        {
+          "items": [
+            "zichtbaarheid vergroten",
+            "informatie verzamelen en delen",
+            "teksten schrijven",
+            "foto’s & video’s",
+            "nieuws uit het dorpshuis",
+            "promotie van activiteiten",
+            "persberichten",
+            "verhalen uit het dorp",
+            "contact met verenigingen en partners",
+            "een herkenbare uitstraling (huisstijl)",
+            "bereik & betrokkenheid vergroten"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Team Dorpsbelang",
+      "omschrijving": "Samen werken aan een leefbaar, betrokken en toekomstbestendig Schermerhorn.",
+      "tags": [
+        "Leefbaarheid",
+        "Verbinden",
+        "Belangen behartigen",
+        "Initiatieven",
+        "Toekomst van het dorp"
+      ],
+      "taken": [
+        {
+          "items": [
+            "wensen & ideeën ophalen",
+            "in gesprek met dorpsbewoners",
+            "signalen uit het dorp oppakken",
+            "kansen voor Schermerhorn zien",
+            "inwoners betrekken",
+            "samenwerken met verenigingen",
+            "samenwerken met de gemeente",
+            "lokale initiatieven ondersteunen",
+            "dorpsontwikkeling",
+            "ontmoeting & verbinding",
+            "meedenken over wat het dorp nodig heeft",
+            "verbinding tussen dorpshuis en dorp",
+            "netwerk in het dorp",
+            "ideeën verder brengen"
+          ]
+        }
+      ]
+    },
+    {
+      "naam": "Bestuur & Toezicht",
+      "omschrijving": "Samen richting geven aan ons dorpshuis.",
+      "tags": [
+        "Strategie en visie",
+        "Organisatie en structuur",
+        "Plannen, prioriteren en besluiten",
+        "Statuten en regelgeving"
+      ],
+      "taken": [
+        {
+          "items": [
+            "bestuur en beleid",
+            "kaders en voorwaarden",
+            "verantwoordelijkheid en transparantie",
+            "toezicht en kwaliteitsborging",
+            "democratische besluitvorming",
+            "contact met dorp en gemeente",
+            "samenwerking met de teams",
+            "vrijwilligers & waardering",
+            "maatschappelijke functie",
+            "continuïteit en toekomst",
+            "risicobeheer en naleving"
+          ]
+        }
+      ]
+    }
+  ]
+}

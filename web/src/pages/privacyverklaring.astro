@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layout/baseLayout.astro';
+import PageHeaderSection from '../components/sections/page-header-section.astro';
+import ProseSection from '../components/sections/prose-section.astro';
+import data from '../content/documenten/privacyverklaring/nl.json';
+import body from '../content/documenten/privacyverklaring/body.html?raw';
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description}>
+  <PageHeaderSection {...data.header} />
+  <ProseSection bodyHtml={body} />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import Card from '../ui/card/card.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  cards: { title: string; text: string }[];
+}
+
+const { title, intro, cards } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section__intro">
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="grid">
+      {cards.map((card) => (
+        <Card>
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

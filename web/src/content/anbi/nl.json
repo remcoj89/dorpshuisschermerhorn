@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "ANBI",
+    "description": "ANBI-gegevens van Stichting Dorpshuis Schermerhorn: RSIN, bestuur, beleidsplan, begroting 2026 en financiële verantwoording."
+  },
+  "header": {
+    "title": "ANBI-gegevens",
+    "intro": ["Hier publiceren wij de gegevens die voor een Algemeen Nut Beogende Instelling verplicht zijn."]
+  },
+  "general": {
+    "id": "algemeen",
+    "title": "Algemene gegevens",
+    "items": [
+      { "term": "Naam", "value": "Stichting Dorpshuis Schermerhorn" },
+      { "term": "RSIN / fiscaal nummer", "value": "869976679" },
+      { "term": "KvK-nummer", "value": "42159837" },
+      { "term": "Post- of bezoekadres", "value": "Oosteinde 6, 1636 XV Schermerhorn" },
+      { "term": "E-mail", "value": "info@dorpshuisschermerhorn.nl", "href": "mailto:info@dorpshuisschermerhorn.nl" }
+    ]
+  },
+  "details": {
+    "goalTitle": "Doelstelling",
+    "goal": "Het bevorderen van de sociale samenhang, leefbaarheid en het welzijn in Schermerhorn door het beheren en exploiteren van een dorpshuis als multifunctionele accommodatie. De stichting heeft geen winstoogmerk.",
+    "policyTitle": "Hoofdlijnen beleidsplan",
+    "policyHtml": "In de aanloopfase (maart 2026 tot maart 2027) richt het tijdelijk bestuur de stichting formeel in, zorgt het voor draagvlak in het dorp, zet het commissies op en bereidt het de exploitatie op hoofdlijnen voor. Ook werft het een definitief bestuur en een Raad van Toezicht. Inkomsten komen uit subsidies, fondsen en donaties; uitgaven betreffen onder meer oprichtingskosten, communicatie, bijeenkomsten en organisatiekosten. Lees het volledige <a href=\"/beleidsplan/\">beleidsplan</a>.",
+    "boardTitle": "Bestuurssamenstelling",
+    "rewardTitle": "Beloningsbeleid",
+    "reward": "De bestuurders ontvangen geen beloning voor hun werkzaamheden."
+  },
+  "documents": {
+    "id": "documenten",
+    "title": "Documenten",
+    "intro": "De officiële documenten van de stichting.",
+    "items": [
+      { "label": "Beleidsplan", "href": "/beleidsplan/", "note": "Periode: maart 2026 – maart 2027" },
+      { "label": "Brainstorm 2026–2035", "href": "/brainstorm-2026-2035/", "note": "Werkversie, september 2026" },
+      { "label": "Begroting 2026 (PDF)", "href": "/assets/Begroting%20Dorpshuis%202026%20-%20Sheet1.pdf", "type": "application/pdf", "note": "Opbrengsten, kosten en resultaat" },
+      { "label": "Activiteitenverslag", "note": "Volgt na afloop van het eerste boekjaar" },
+      { "label": "Financiële verantwoording", "note": "Volgt na afloop van het eerste boekjaar" }
+    ]
+  }
+}

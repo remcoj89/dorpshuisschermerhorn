@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layout/baseLayout.astro';
+import PageHeaderSection from '../components/sections/page-header-section.astro';
+import ProseSection from '../components/sections/prose-section.astro';
+import BoardSection from '../components/sections/board-section.astro';
+import data from '../content/over-ons/nl.json';
+import bestuur from '../content/bestuur/nl.json';
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description}>
+  <PageHeaderSection {...data.header} />
+  <ProseSection {...data.story} />
+  <BoardSection {...data.board} members={bestuur.leden} />
+</BaseLayout>

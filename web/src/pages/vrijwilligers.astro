@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layout/baseLayout.astro';
+import PageHeaderSection from '../components/sections/page-header-section.astro';
+import CardGridSection from '../components/sections/card-grid-section.astro';
+import CtaSection from '../components/sections/cta-section.astro';
+import data from '../content/vrijwilligers/nl.json';
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description}>
+  <PageHeaderSection {...data.header} />
+  <CardGridSection {...data.roles} />
+  <CtaSection {...data.signup} />
+</BaseLayout>

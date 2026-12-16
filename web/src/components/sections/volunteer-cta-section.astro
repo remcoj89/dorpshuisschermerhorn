@@ -1,0 +1,31 @@
+---
+import Button from '../ui/button/button.astro';
+import Card from '../ui/card/card.astro';
+import type { ButtonVariant } from '../ui/button/button.types';
+
+interface Props {
+  title: string;
+  text: string;
+  button: { label: string; href: string; variant: string };
+  aside: { id: string; title: string; text: string; link: { label: string; href: string } };
+}
+
+const { title, text, button, aside } = Astro.props;
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="split">
+      <div class="section__intro">
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <p><Button href={button.href} variant={button.variant as ButtonVariant}>{button.label}</Button></p>
+      </div>
+      <Card as="aside" aria-labelledby={aside.id}>
+        <h3 id={aside.id}>{aside.title}</h3>
+        <p>{aside.text}</p>
+        <a href={aside.link.href}>{aside.link.label}</a>
+      </Card>
+    </div>
+  </div>
+</section>

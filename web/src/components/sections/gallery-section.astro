@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  images: { src: string; width: number; height: number; alt: string; caption: string }[];
+  source: string;
+}
+
+const { id, title, images, source } = Astro.props;
+---
+
+<section class="section section--alt" aria-labelledby={id}>
+  <div class="container">
+    <div class="section__intro">
+      <h2 id={id}>{title}</h2>
+    </div>
+    <div class="gallery">
+      {images.map((image) => (
+        <figure>
+          <img src={image.src} width={image.width} height={image.height} loading="lazy" alt={image.alt} />
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="source">{source}</p>
+  </div>
+</section>

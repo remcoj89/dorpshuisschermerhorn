@@ -1,0 +1,103 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  // Google Apps Script web app URL (ends in /exec); appends each submission to the Google Sheet
+  action: string;
+  teamOptions: string[];
+  success: { title: string; text: string; link: { label: string; href: string } };
+}
+
+const { id, title, action, teamOptions, success } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="container">
+    <div class="section__intro">
+      <h2 id={id}>{title}</h2>
+    </div>
+    <form class="form" id="talentenkaart" action={action} method="post" novalidate>
+      <div class="form__field">
+        <label for="energie"><span class="form__number">1.</span> Waar krijg ik energie van?</label>
+        <p class="form__hint" id="energie-hint">Wat doe ik graag? Waar word ik enthousiast van?</p>
+        <textarea id="energie" name="energie" rows="4" maxlength="2000" aria-describedby="energie-hint"></textarea>
+      </div>
+
+      <div class="form__field">
+        <label for="meebrengen"><span class="form__number">2.</span> Wat breng je mee?</label>
+        <p class="form__hint" id="meebrengen-hint">Denk aan kennis, ervaring, talent, netwerk of enthousiasme.</p>
+        <textarea id="meebrengen" name="meebrengen" rows="4" maxlength="2000" aria-describedby="meebrengen-hint"></textarea>
+      </div>
+
+      <div class="form__field">
+        <label for="vragen"><span class="form__number">3.</span> Waar mag je mij voor vragen?</label>
+        <p class="form__hint" id="vragen-hint">Welke concrete bijdrage past bij mij: vaak, af en toe of voor een losse klus?</p>
+        <textarea id="vragen" name="vragen" rows="4" maxlength="2000" aria-describedby="vragen-hint"></textarea>
+      </div>
+
+      <fieldset class="form__field">
+        <legend><span class="form__number">4.</span> Welk team spreekt je aan?</legend>
+        <p class="form__hint">Kies er zoveel als je wilt.</p>
+        <div class="form__options form__options--stacked">
+          {teamOptions.map((team) => (
+            <label class="form__check"><input type="checkbox" name="team" value={team} /> {team}</label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="form__field">
+        <label for="naam">Naam <span class="form__required">(verplicht)</span></label>
+        <input type="text" id="naam" name="naam" autocomplete="name" maxlength="200" required />
+      </div>
+
+      <div class="form__row">
+        <div class="form__field">
+          <label for="email">E-mail <span class="form__required">(verplicht)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required />
+        </div>
+        <div class="form__field">
+          <label for="telefoon">Telefoon <span class="form__required">(optioneel)</span></label>
+          <input type="tel" id="telefoon" name="telefoon" autocomplete="tel" maxlength="50" />
+        </div>
+      </div>
+
+      <fieldset class="form__field">
+        <legend>Voorkeur contact</legend>
+        <div class="form__options">
+          <label class="form__check"><input type="checkbox" name="voorkeur" value="telefoon" /> telefoon</label>
+          <label class="form__check"><input type="checkbox" name="voorkeur" value="WhatsApp" /> WhatsApp</label>
+          <label class="form__check"><input type="checkbox" name="voorkeur" value="e-mail" /> e-mail</label>
+        </div>
+      </fieldset>
+
+      <div class="form__field">
+        <label class="form__check">
+          <input type="checkbox" id="toestemming" name="toestemming" value="ja" required />
+          <span>Ja, Stichting Dorpshuis Schermerhorn mag mijn contactgegevens gebruiken om mij te benaderen. <span class="form__required">(verplicht)</span></span>
+        </label>
+      </div>
+
+      <!-- Honeypot against spam: hidden for visitors, bots fill it in -->
+      <div class="form__honeypot" aria-hidden="true">
+        <label for="website">Laat dit veld leeg</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="form__privacy">Je gegevens worden alleen voor dit doel gebruikt en niet zonder jouw toestemming met anderen gedeeld. Je kunt altijd aangeven dat je niet meer benaderd wilt worden. Lees meer in onze <a href="/privacyverklaring/">privacyverklaring</a>.</p>
+
+      <p class="form__status" id="form-status" role="alert"></p>
+
+      <button class="button" type="submit">Verstuur mijn talentenkaart</button>
+    </form>
+
+    <div class="callout form__success" id="form-success" tabindex="-1" hidden>
+      <p class="callout__title">{success.title}</p>
+      <p>{success.text}</p>
+      <p><a href={success.link.href}>{success.link.label}</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/talentenkaart.js';
+</script>

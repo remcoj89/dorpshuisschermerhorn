@@ -1,0 +1,39 @@
+---
+import Card from '../ui/card/card.astro';
+
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  date: string;
+  text: string;
+  programTitle: string;
+  program: { time?: string; item: string; by?: string }[];
+}
+
+const { id, label, title, date, text, programTitle, program } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="container">
+    <div class="split split--event">
+      <div class="section__intro">
+        <p class="eyebrow">{label}</p>
+        <h2 id={id}>{title}</h2>
+        <p class="event-date">{date}</p>
+        <p>{text}</p>
+      </div>
+      <Card as="div">
+        <h3>{programTitle}</h3>
+        <ol class="programma">
+          {program.map((entry) => (
+            <li>
+              {entry.time && <time datetime={entry.time}>{entry.time.replace(':', '.')}</time>}
+              <p>{entry.item}{entry.by && <> <span>{entry.by}</span></>}</p>
+            </li>
+          ))}
+        </ol>
+      </Card>
+    </div>
+  </div>
+</section>

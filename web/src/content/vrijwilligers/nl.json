@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Vrijwilligers",
+    "description": "Word vrijwilliger bij Dorpshuis Schermerhorn en help mee aan een plek voor het hele dorp."
+  },
+  "header": {
+    "title": "Vrijwilligers",
+    "intro": ["Het dorpshuis is van het dorp. Zonder vrijwilligers geen dorpshuis."]
+  },
+  "roles": {
+    "title": "Waar kun je mee helpen?",
+    "intro": "We zetten commissies op voor onder meer bouwen, activiteiten, beheer, communicatie, fondsenwerving en vrijwilligers. Met duidelijke rollen en taken, zodat iedereen weet waar hij of zij aan bijdraagt.",
+    "cards": [
+      { "title": "Bouw en klussen", "text": "Meedenken en meewerken aan de bouw van het dorpshuis, richting de eerste paal eind 2026 / begin 2027." },
+      { "title": "Activiteiten organiseren", "text": "Bijeenkomsten en activiteiten opzetten die mensen samenbrengen, nu al vóór de realisatie." },
+      { "title": "Beheer", "text": "Helpen het toekomstige beheer en de exploitatie van het dorpshuis voor te bereiden." },
+      { "title": "Communicatie", "text": "Het dorp op de hoogte houden via lokale kanalen, socials en netwerken." }
+    ]
+  },
+  "signup": {
+    "title": "Aanmelden",
+    "text": "Wil je meehelpen of heb je een idee als initiatiefnemer? Vul de talentenkaart in of stuur ons een e-mail, dan nemen we contact met je op.",
+    "buttons": [
+      { "label": "Vul de talentenkaart in", "href": "/talentenkaart/", "variant": "primary" },
+      { "label": "Meld je aan per e-mail", "href": "mailto:info@dorpshuisschermerhorn.nl?subject=Aanmelding%20vrijwilliger", "variant": "outline" }
+    ]
+  }
+}

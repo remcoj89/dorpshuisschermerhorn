@@ -1,0 +1,26 @@
+---
+import Button from '../ui/button/button.astro';
+import type { ButtonVariant } from '../ui/button/button.types';
+
+interface Props {
+  title: string;
+  text: string;
+  buttons: { label: string; href: string; variant: string }[];
+}
+
+const { title, text, buttons } = Astro.props;
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__intro">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <div class="button-group">
+        {buttons.map((button) => (
+          <Button href={button.href} variant={button.variant as ButtonVariant}>{button.label}</Button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

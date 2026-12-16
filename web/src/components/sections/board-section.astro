@@ -1,0 +1,34 @@
+---
+import Card from '../ui/card/card.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  intro: string;
+  members: { naam: string; functie: string; email: string }[];
+}
+
+const { id, title, intro, members } = Astro.props;
+---
+
+<section class="section section--alt" aria-labelledby={id}>
+  <div class="container">
+    <div class="section__intro">
+      <h2 id={id}>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="grid">
+      {members.map((member) => {
+        const [user, domain] = member.email.split('@');
+        return (
+          <Card>
+            <h3>{member.naam}</h3>
+            <p>{member.functie}</p>
+            {/* <wbr> lets the long address break before the @ on small screens */}
+            <p><a href={`mailto:${member.email}`}>{user}<wbr />@{domain}</a></p>
+          </Card>
+        );
+      })}
+    </div>
+  </div>
+</section>

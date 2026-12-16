@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'article'> {
+  as?: 'article' | 'aside' | 'div';
+  class?: string;
+}
+
+const { as: Tag = 'article', class: className, ...attrs } = Astro.props;
+---
+
+<Tag class:list={['card', className]} {...attrs}><slot /></Tag>

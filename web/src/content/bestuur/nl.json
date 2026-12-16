@@ -1,0 +1,7 @@
+{
+  "leden": [
+    { "naam": "Martin van Berkel", "functie": "Voorzitter", "email": "voorzitter@dorpshuisschermerhorn.nl" },
+    { "naam": "Linda Munster", "functie": "Secretaris", "email": "secretaris@dorpshuisschermerhorn.nl" },
+    { "naam": "Nico Roelofsen", "functie": "Penningmeester", "email": "penningmeester@dorpshuisschermerhorn.nl" }
+  ]
+}

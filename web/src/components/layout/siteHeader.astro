@@ -1,0 +1,29 @@
+---
+import site from '../../content/site/nl.json';
+import { getAriaCurrent } from '../../lib/navigation';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-logo" href="/">{site.logo.name} <span>{site.logo.sub}</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__icon" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        {
+          site.mainNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={getAriaCurrent(currentPath, item)}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

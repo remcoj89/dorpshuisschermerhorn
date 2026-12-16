@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  items: { term: string; value: string; href?: string }[];
+}
+
+const { id, title, items } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="container">
+    <h2 id={id} class="section__intro">{title}</h2>
+    <dl class="data-list">
+      {items.map((item) => (
+        <>
+          <dt>{item.term}</dt>
+          <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+</section>

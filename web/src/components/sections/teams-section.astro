@@ -1,0 +1,52 @@
+---
+import Card from '../ui/card/card.astro';
+
+interface Team {
+  naam: string;
+  omschrijving: string;
+  tags: string[];
+  taken: { titel?: string; items: string[] }[];
+}
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  teams: Team[];
+}
+
+const { id, eyebrow, title, intro, teams } = Astro.props;
+---
+
+<section class="section section--alt" aria-labelledby={id}>
+  <div class="container">
+    <div class="section__intro">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="grid team-grid">
+      {teams.map((team) => (
+        <Card class="team-card">
+          <h3>{team.naam}</h3>
+          <p>{team.omschrijving}</p>
+          <ul class="tags">
+            {team.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+          <details class="team-card__more">
+            <summary>Alle taken</summary>
+            {team.taken.map((group) => (
+              <>
+                {group.titel && <p class="team-card__group">{group.titel}</p>}
+                <ul>
+                  {group.items.map((task) => <li>{task}</li>)}
+                </ul>
+              </>
+            ))}
+          </details>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

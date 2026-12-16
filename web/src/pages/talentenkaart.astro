@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layout/baseLayout.astro';
+import PageHeaderSection from '../components/sections/page-header-section.astro';
+import TeamsSection from '../components/sections/teams-section.astro';
+import TalentFormSection from '../components/sections/talent-form-section.astro';
+import data from '../content/talentenkaart/nl.json';
+import { teams } from '../content/teams/nl.json';
+
+// The form offers every team plus a "don't know yet" option
+const teamOptions = [...teams.map((team) => team.naam), data.form.unknownTeamOption];
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description}>
+  <PageHeaderSection {...data.header} />
+  <TeamsSection {...data.teams} teams={teams} />
+  <TalentFormSection {...data.form} teamOptions={teamOptions} />
+</BaseLayout>

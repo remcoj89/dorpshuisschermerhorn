@@ -1,0 +1,17 @@
+---
+import type { ButtonVariant } from './button.types';
+
+interface Props {
+  href: string;
+  variant?: ButtonVariant;
+}
+
+const { href, variant = 'primary' } = Astro.props;
+
+const variantMap: Record<ButtonVariant, string> = {
+  primary: 'button',
+  outline: 'button button--outline',
+};
+---
+
+<a class={variantMap[variant]} href={href}><slot /></a>

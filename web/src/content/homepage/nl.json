@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "description": "Stichting Dorpshuis Schermerhorn werkt aan een nieuw dorpshuis voor en door de inwoners van Schermerhorn."
+  },
+  "hero": {
+    "title": "Een nieuw dorpshuis voor Schermerhorn",
+    "text": "Het toekomstige dorpshuis wordt dé ontmoetingsplek voor alle inwoners van Schermerhorn: een toegankelijke, multifunctionele plek die sociale samenhang, leefbaarheid en welzijn in het dorp versterkt.",
+    "buttons": [
+      { "label": "Over de stichting", "href": "/over-ons/", "variant": "primary" },
+      { "label": "Word vrijwilliger", "href": "/vrijwilligers/", "variant": "outline" }
+    ],
+    "image": {
+      "src": "/assets/dorpshuis-schermerhorn-pleintje-met-bezoekers.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": "Impressie van het nieuwe dorpshuis in Schermerhorn: een bakstenen gebouw met terras aan een pleintje met bezoekers"
+    }
+  },
+  "announcement": {
+    "id": "informatieavond",
+    "label": "Mededeling",
+    "title": "Informatieavond dorpshuis",
+    "date": "Donderdag 19 november, 20.00 uur",
+    "text": "Hoe is het dorpshuis begonnen, wie zijn erbij betrokken en hoe gaat de bouw verlopen? Tijdens de informatieavond hoort u het van de mensen die eraan werken. Na de pauze kunt u langs de tafels van de verschillende teams om in gesprek te gaan en u aan te melden.",
+    "programTitle": "Programma",
+    "program": [
+      { "time": "20:00", "item": "Opening en toelichting wat er gaat gebeuren", "by": "door Martin" },
+      { "item": "Diverse sprekers, maximaal ca. 5 minuten per spreker" },
+      { "item": "Hoe is het begonnen", "by": "door Frans Schuurman" },
+      { "item": "Hoe SWS, Ruiterstok en Nieuw Leven betrokken", "by": "door Dennis de Waard" },
+      { "item": "Rol Bouwteam, nu en tijdens de bouw", "by": "door Bert van Langen" },
+      { "item": "“Doorstart Dorpsraad” in Team Dorpsbelang", "by": "door Henrico Timmer" },
+      { "item": "Samenwerking aannemer en dorp", "by": "door Joop van der Burg van Bouwbedrijf Piet van der Burg B.V." },
+      { "item": "Vacatures bestuur, RvT en diverse teams Dorpshuis, beheer etc.", "by": "door Nico Roelofsen en Linda Munster" },
+      { "time": "21:00", "item": "Mogelijkheid tot stellen vragen publiek", "by": "door Martin" },
+      { "time": "21:30", "item": "Pauze + publiek langs diverse “standjes/tafels”, én gesprekken voeren én aanmelden", "by": "door allen" },
+      { "time": "22:30", "item": "Sluiting" }
+    ]
+  },
+  "gallery": {
+    "id": "impressies",
+    "title": "Zo gaat het dorpshuis eruitzien",
+    "images": [
+      {
+        "src": "/assets/dorpshuis-schermerhorn-baksteengevels-parkeerplaats.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Voorgevel van het nieuwe dorpshuis met de entree en het opschrift Dorpshuis, gezien vanaf de parkeerplaats",
+        "caption": "De entree aan de parkeerplaats"
+      },
+      {
+        "src": "/assets/dorpshuis-schermerhorn-bakstenen-gevel-terras.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Het nieuwe dorpshuis van bovenaf gezien, met het terras, de groene omgeving en het water erachter",
+        "caption": "Het terras en de omgeving van bovenaf"
+      }
+    ],
+    "source": "Impressies: SD-A architecten"
+  },
+  "focus": {
+    "title": "Waar we aan werken",
+    "intro": "Het dorpshuis moet het kloppend hart van Schermerhorn worden. In de aanloopfase bouwen we daarom nu al aan een sterke organisatorische en sociale basis.",
+    "cards": [
+      { "title": "Ontmoeten", "text": "Een plek waar verenigingen, inwoners en organisaties elkaar ontmoeten. We brengen mensen samen, nu al vóór de realisatie." },
+      { "title": "Activiteiten", "text": "Samenwerken en activiteiten organiseren, voor en door alle inwoners. Met dorpsbijeenkomsten houden we iedereen op de hoogte en betrokken." },
+      { "title": "Samen bouwen", "text": "Het dorpshuis is van het dorp. De start van de bouw (eerste paal) is voorzien voor eind 2026 / begin 2027." }
+    ]
+  },
+  "volunteer": {
+    "title": "Help mee als vrijwilliger",
+    "text": "We zetten commissies op voor onder meer bouwen, activiteiten, beheer, communicatie en fondsenwerving. Daarvoor zoeken we vrijwilligers en initiatiefnemers uit het dorp.",
+    "button": { "label": "Meer over vrijwilligerswerk", "href": "/vrijwilligers/", "variant": "primary" },
+    "aside": {
+      "id": "anbi-teaser",
+      "title": "Transparant als ANBI",
+      "text": "De stichting heeft geen winstoogmerk en streeft naar een transparante en gezonde financiële basis. Hier vindt u ons beleidsplan en andere officiële gegevens.",
+      "link": { "label": "Naar ANBI-gegevens", "href": "/anbi/" }
+    }
+  }
+}

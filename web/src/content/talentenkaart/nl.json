@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Talentenkaart",
+    "description": "Wat breng jij mee naar ons dorpshuis? Vul de talentenkaart in en laat weten waar je energie van krijgt en waarmee je wilt helpen."
+  },
+  "header": {
+    "eyebrow": "Talentenkaart · Dorpshuis Schermerhorn",
+    "title": "Wat breng jij mee naar ons dorpshuis?",
+    "intro": [
+      "Het dorpshuis is van het dorp. Vertel ons waar je energie van krijgt en waarmee je wilt helpen: vaak, af en toe of voor een losse klus."
+    ],
+    "link": {
+      "label": "Direct naar het formulier",
+      "href": "#formulier-title"
+    }
+  },
+  "teams": {
+    "id": "teams-title",
+    "eyebrow": "Ter inspiratie",
+    "title": "Bij welk team pas jij?",
+    "intro": "We stellen verschillende teams samen. Hieronder zie je per team waar je aan kunt denken. Herken je jezelf in een of meer teams? Geef het aan in het formulier."
+  },
+  "form": {
+    "id": "formulier-title",
+    "title": "Vul je talentenkaart in",
+    "action": "https://script.google.com/macros/s/AKfycbypVSGVg9amktsTe7XQ44U16Qi91nqJd6IzC0ThW5xj74stukFEDtzZHuLN3Dwef95-/exec",
+    "unknownTeamOption": "Weet ik nog niet",
+    "success": {
+      "title": "Bedankt voor je talentenkaart!",
+      "text": "We hebben je antwoorden ontvangen en nemen contact met je op. Samen bouwen we aan een dorpshuis voor heel Schermerhorn.",
+      "link": {
+        "label": "Terug naar de homepage",
+        "href": "/"
+      }
+    }
+  }
+}

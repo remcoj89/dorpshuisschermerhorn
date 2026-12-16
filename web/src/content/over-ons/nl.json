@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Over ons",
+    "description": "Maak kennis met Stichting Dorpshuis Schermerhorn: onze missie, ons verhaal en het bestuur."
+  },
+  "header": {
+    "title": "Over ons",
+    "intro": ["Wij werken aan een nieuw dorpshuis: dé ontmoetingsplek voor alle inwoners van Schermerhorn."]
+  },
+  "story": {
+    "bodyHtml": "<h2>Ons verhaal</h2>\n<p>Het dorpshuis ontwikkelt zich tot het kloppend hart van Schermerhorn: een plek waar verenigingen, inwoners en organisaties elkaar ontmoeten, samenwerken en activiteiten organiseren.</p>\n<p>Op dit moment staat een tijdelijk bestuur aan het roer (aanloopfase, maart 2026 tot maart 2027). Dat bestuur richt de stichting in, zorgt voor draagvlak in het dorp en werkt toe naar de overdracht aan een definitief bestuur en een Raad van Toezicht. De start van de bouw (eerste paal) is voorzien voor eind 2026 / begin 2027.</p>\n<h2>Missie en doelstelling</h2>\n<p>Wij zetten ons in voor het bevorderen van sociale samenhang, leefbaarheid en welzijn door het realiseren van een toegankelijke, multifunctionele accommodatie. Daarbij laten we ons leiden door vijf kernwaarden:</p>\n<ul>\n  <li><strong>Verbinding</strong> – we brengen mensen samen, nu al vóór realisatie</li>\n  <li><strong>Toegankelijkheid</strong> – voor en door alle inwoners</li>\n  <li><strong>Samenwerking</strong> – met verenigingen, inwoners en gemeente</li>\n  <li><strong>Betrokkenheid</strong> – het dorpshuis is van het dorp</li>\n  <li><strong>Toekomstgericht</strong> – bouwen aan een duurzame organisatie</li>\n</ul>\n<p>Lees meer in ons <a href=\"/beleidsplan/\">beleidsplan</a>.</p>"
+  },
+  "board": {
+    "id": "bestuur",
+    "title": "Het bestuur",
+    "intro": "In de aanloopfase wordt de stichting geleid door een tijdelijk bestuur. Het bestuur is onbezoldigd."
+  }
+}

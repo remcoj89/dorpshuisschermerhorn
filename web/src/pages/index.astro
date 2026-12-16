@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layout/baseLayout.astro';
+import HeroSection from '../components/sections/hero-section.astro';
+import AnnouncementSection from '../components/sections/announcement-section.astro';
+import GallerySection from '../components/sections/gallery-section.astro';
+import CardGridSection from '../components/sections/card-grid-section.astro';
+import VolunteerCtaSection from '../components/sections/volunteer-cta-section.astro';
+import data from '../content/homepage/nl.json';
+---
+
+<BaseLayout description={data.meta.description}>
+  <HeroSection {...data.hero} />
+  <AnnouncementSection {...data.announcement} />
+  <GallerySection {...data.gallery} />
+  <CardGridSection {...data.focus} />
+  <VolunteerCtaSection {...data.volunteer} />
+</BaseLayout>

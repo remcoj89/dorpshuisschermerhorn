@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Beleidsplan",
+    "description": "Het beleidsplan van Stichting Dorpshuis Schermerhorn."
+  },
+  "header": {
+    "breadcrumb": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "ANBI",
+        "href": "/anbi/"
+      },
+      {
+        "label": "Beleidsplan"
+      }
+    ],
+    "title": "Beleidsplan",
+    "intro": [
+      "Tijdelijk bestuur / aanloopfase, maart 2026 tot maart 2027."
+    ]
+  }
+}
