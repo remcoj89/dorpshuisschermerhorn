@@ -1,0 +1,11 @@
+---
+import type { ListProps } from '@portabletext/astro/types';
+
+type Props = ListProps;
+
+const { node } = Astro.props;
+// House style (e.g. the Statuten): 1. 2. 3. at the top level, a. b. c. for a numbered list inside a list
+const type = (node.level ?? 1) > 1 ? 'a' : undefined;
+---
+
+<ol type={type}><slot /></ol>

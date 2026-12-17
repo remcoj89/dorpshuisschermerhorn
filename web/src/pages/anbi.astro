@@ -4,13 +4,54 @@ import PageHeaderSection from '../components/sections/page-header-section.astro'
 import DataListSection from '../components/sections/data-list-section.astro';
 import AnbiDetailsSection from '../components/sections/anbi-details-section.astro';
 import DocumentListSection from '../components/sections/document-list-section.astro';
-import data from '../content/anbi/nl.json';
-import bestuur from '../content/bestuur/nl.json';
+import { loadQuery, required } from '../sanity/client';
+import { ANBI_QUERY } from '../sanity/queries';
+import type { ANBI_QUERY_RESULT } from '../sanity/sanity.types';
+import { documentListHref } from '../lib/documents';
+import { paragraphs } from '../lib/text';
+
+const data = await loadQuery<ANBI_QUERY_RESULT>(ANBI_QUERY);
+const page = required(data.page, 'ANBI');
+const settings = required(data.settings, 'Instellingen');
+const title = page.header?.title ?? '';
+
+// The legally required details come from "Instellingen", so they're maintained in one place
+const generalItems = [
+  { term: 'Naam', value: settings.organizationName ?? '' },
+  { term: 'RSIN / fiscaal nummer', value: settings.rsin ?? '' },
+  { term: 'KvK-nummer', value: settings.kvk ?? '' },
+  { term: 'Post- of bezoekadres', value: (settings.visitAddress ?? '').split('\n').filter(Boolean).join(', ') },
+  { term: 'E-mail', value: settings.email ?? '', href: `mailto:${settings.email}` },
+];
+const members = data.board.map((member) => ({
+  naam: member.name ?? '',
+  functie: member.role ?? '',
+  email: member.email ?? '',
+}));
+const documentItems = (page.documents?.items ?? []).map((item) => ({
+  label: item.label ?? '',
+  note: item.note ?? '',
+  ...documentListHref(item),
+}));
 ---
 
-<BaseLayout title={data.meta.title} description={data.meta.description}>
-  <PageHeaderSection {...data.header} />
-  <DataListSection {...data.general} />
-  <AnbiDetailsSection {...data.details} members={bestuur.leden} />
-  <DocumentListSection {...data.documents} />
+<BaseLayout title={page.seo?.title || title} description={page.seo?.description ?? ''}>
+  <PageHeaderSection title={title} intro={paragraphs(page.header?.intro)} />
+  <DataListSection id="algemeen" title={page.generalTitle ?? ''} items={generalItems} />
+  <AnbiDetailsSection
+    goalTitle={page.goalTitle ?? ''}
+    goal={page.goal ?? ''}
+    policyTitle={page.policyTitle ?? ''}
+    policy={page.policy}
+    boardTitle={page.boardTitle ?? ''}
+    members={members}
+    rewardTitle={page.rewardTitle ?? ''}
+    reward={page.reward ?? ''}
+  />
+  <DocumentListSection
+    id="documenten"
+    title={page.documents?.title ?? ''}
+    intro={page.documents?.intro ?? ''}
+    items={documentItems}
+  />
 </BaseLayout>

@@ -1,0 +1,12 @@
+---
+import type { Props as PortableTextProps } from '@portabletext/astro/types';
+
+type Props = PortableTextProps<{ _type: 'callout'; title?: string; text?: string }>;
+
+const { node } = Astro.props;
+---
+
+<aside class="callout">
+  {node.title && <p class="callout__title">{node.title}</p>}
+  <p>{node.text}</p>
+</aside>

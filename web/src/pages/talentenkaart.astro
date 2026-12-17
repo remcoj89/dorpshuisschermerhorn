@@ -3,15 +3,54 @@ import BaseLayout from '../layout/baseLayout.astro';
 import PageHeaderSection from '../components/sections/page-header-section.astro';
 import TeamsSection from '../components/sections/teams-section.astro';
 import TalentFormSection from '../components/sections/talent-form-section.astro';
-import data from '../content/talentenkaart/nl.json';
-import { teams } from '../content/teams/nl.json';
+import { loadQuery, required } from '../sanity/client';
+import { TALENT_CARD_QUERY } from '../sanity/queries';
+import type { TALENT_CARD_QUERY_RESULT } from '../sanity/sanity.types';
+import { paragraphs } from '../lib/text';
 
-// The form offers every team plus a "don't know yet" option
-const teamOptions = [...teams.map((team) => team.naam), data.form.unknownTeamOption];
+// Google Apps Script web app (ends in /exec); appends each submission to the Google Sheet.
+// Stays in code: the form fields are tied to the sheet's columns.
+const FORM_ACTION =
+  'https://script.google.com/macros/s/AKfycbypVSGVg9amktsTe7XQ44U16Qi91nqJd6IzC0ThW5xj74stukFEDtzZHuLN3Dwef95-/exec';
+const FORM_TITLE_ID = 'formulier-title';
+
+const data = await loadQuery<TALENT_CARD_QUERY_RESULT>(TALENT_CARD_QUERY);
+const page = required(data.page, 'Talentenkaart');
+const { header, teams: teamsIntro, form } = page;
+
+const teams = data.teams.map((team) => ({
+  naam: team.name ?? '',
+  omschrijving: team.description ?? '',
+  tags: team.tags ?? [],
+  taken: (team.taskGroups ?? []).map((group) => ({ titel: group.title ?? undefined, items: group.items ?? [] })),
+}));
+// The form offers every team, plus an optional "don't know yet" choice
+const teamOptions = [...teams.map((team) => team.naam), ...(form?.unknownTeamOption ? [form.unknownTeamOption] : [])];
 ---
 
-<BaseLayout title={data.meta.title} description={data.meta.description}>
-  <PageHeaderSection {...data.header} />
-  <TeamsSection {...data.teams} teams={teams} />
-  <TalentFormSection {...data.form} teamOptions={teamOptions} />
+<BaseLayout title={page.seo?.title || header?.title || ''} description={page.seo?.description ?? ''}>
+  <PageHeaderSection
+    eyebrow={header?.eyebrow ?? undefined}
+    title={header?.title ?? ''}
+    intro={paragraphs(header?.intro)}
+    link={page.formLinkLabel ? { label: page.formLinkLabel, href: `#${FORM_TITLE_ID}` } : undefined}
+  />
+  <TeamsSection
+    id="teams-title"
+    eyebrow={teamsIntro?.eyebrow ?? ''}
+    title={teamsIntro?.title ?? ''}
+    intro={teamsIntro?.intro ?? ''}
+    teams={teams}
+  />
+  <TalentFormSection
+    id={FORM_TITLE_ID}
+    title={form?.title ?? ''}
+    action={FORM_ACTION}
+    teamOptions={teamOptions}
+    success={{
+      title: form?.successTitle ?? '',
+      text: form?.successText ?? '',
+      link: { label: 'Terug naar de homepage', href: '/' },
+    }}
+  />
 </BaseLayout>

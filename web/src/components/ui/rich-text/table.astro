@@ -1,0 +1,30 @@
+---
+import type { Props as PortableTextProps } from '@portabletext/astro/types';
+
+type Props = PortableTextProps<{ _type: 'table'; rows?: { _key: string; cells?: string[] }[] }>;
+
+const { node } = Astro.props;
+// The first row is the header row; the first cell of every other row labels that row
+const [head, ...rows] = node.rows ?? [];
+---
+
+<div class="table-wrap">
+  <table>
+    {
+      head && (
+        <thead>
+          <tr>{head.cells?.map((cell) => <th scope="col">{cell}</th>)}</tr>
+        </thead>
+      )
+    }
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            {row.cells?.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

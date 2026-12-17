@@ -3,11 +3,22 @@ import BaseLayout from '../layout/baseLayout.astro';
 import PageHeaderSection from '../components/sections/page-header-section.astro';
 import CardGridSection from '../components/sections/card-grid-section.astro';
 import CtaSection from '../components/sections/cta-section.astro';
-import data from '../content/vrijwilligers/nl.json';
+import { loadQuery, required } from '../sanity/client';
+import { VOLUNTEERS_QUERY } from '../sanity/queries';
+import type { VOLUNTEERS_QUERY_RESULT } from '../sanity/sanity.types';
+import { toButtons } from '../lib/links';
+import { paragraphs } from '../lib/text';
+
+const page = required(await loadQuery<VOLUNTEERS_QUERY_RESULT>(VOLUNTEERS_QUERY), 'Vrijwilligers');
+const title = page.header?.title ?? '';
 ---
 
-<BaseLayout title={data.meta.title} description={data.meta.description}>
-  <PageHeaderSection {...data.header} />
-  <CardGridSection {...data.roles} />
-  <CtaSection {...data.signup} />
+<BaseLayout title={page.seo?.title || title} description={page.seo?.description ?? ''}>
+  <PageHeaderSection title={title} intro={paragraphs(page.header?.intro)} />
+  <CardGridSection
+    title={page.roles?.title ?? ''}
+    intro={page.roles?.intro ?? ''}
+    cards={(page.roles?.cards ?? []).map((card) => ({ title: card.title ?? '', text: card.text ?? '' }))}
+  />
+  <CtaSection title={page.signup?.title ?? ''} text={page.signup?.text ?? ''} buttons={toButtons(page.signup?.buttons)} />
 </BaseLayout>

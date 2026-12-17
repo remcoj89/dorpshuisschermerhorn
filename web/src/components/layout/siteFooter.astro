@@ -1,7 +1,15 @@
 ---
-import site from '../../content/site/nl.json';
+import { loadQuery, required } from '../../sanity/client';
+import { SETTINGS_QUERY } from '../../sanity/queries';
+import type { SETTINGS_QUERY_RESULT } from '../../sanity/sanity.types';
+import { resolveHref } from '../../lib/links';
 
-const { footer } = site;
+const settings = required(await loadQuery<SETTINGS_QUERY_RESULT>(SETTINGS_QUERY), 'Instellingen');
+const lines = (text: string | null) => (text ?? '').split('\n').filter(Boolean);
+const footerLinks = (settings.footerLinks ?? []).flatMap((link) => {
+  const href = resolveHref(link);
+  return href ? [{ label: link.label, href }] : [];
+});
 // main.js keeps this current between builds
 const year = new Date().getFullYear();
 ---
@@ -10,27 +18,33 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h2>{footer.orgName}</h2>
-        <address>{footer.visitAddress.map((line, i) => <>{i > 0 && <br />}{line}</>)}</address>
-        <p>{footer.postalAddress.label}</p>
-        <address>{footer.postalAddress.lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</address>
+        <h2>{settings.organizationName}</h2>
+        <address>{lines(settings.visitAddress).map((line, i) => <>{i > 0 && <br />}{line}</>)}</address>
+        {
+          settings.postalAddress && (
+            <>
+              <p>{settings.postalAddressLabel}</p>
+              <address>{lines(settings.postalAddress).map((line, i) => <>{i > 0 && <br />}{line}</>)}</address>
+            </>
+          )
+        }
       </div>
       <div>
         <h2>Contact</h2>
         <ul>
-          <li><a href={`mailto:${footer.contactEmail}`}>{footer.contactEmail}</a></li>
+          <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
         </ul>
       </div>
       <nav aria-label="Documenten">
         <h2>Documenten</h2>
         <ul>
-          {footer.documentsNav.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
         </ul>
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>&copy; <span id="year">{year}</span> {footer.orgName} &middot; KvK {footer.kvk} &middot; RSIN {footer.rsin}</p>
-      <p><a href={footer.privacyLink.href}>{footer.privacyLink.label}</a></p>
+      <p>&copy; <span id="year">{year}</span> {settings.organizationName} &middot; KvK {settings.kvk} &middot; RSIN {settings.rsin}</p>
+      <p><a href="/privacyverklaring/">Privacyverklaring</a></p>
     </div>
   </div>
 </footer>

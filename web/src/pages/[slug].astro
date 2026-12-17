@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layout/baseLayout.astro';
+import PageHeaderSection from '../components/sections/page-header-section.astro';
+import ProseSection from '../components/sections/prose-section.astro';
+import { loadQuery } from '../sanity/client';
+import { DOCUMENT_QUERY, DOCUMENT_SLUGS_QUERY } from '../sanity/queries';
+import type { DOCUMENT_QUERY_RESULT, DOCUMENT_SLUGS_QUERY_RESULT } from '../sanity/sanity.types';
+import { documentBreadcrumb } from '../lib/documents';
+import { paragraphs } from '../lib/text';
+
+// Every published "Document" in Sanity (Statuten, Beleidsplan, …) gets its own page
+export const getStaticPaths = (async () => {
+  const slugs = await loadQuery<DOCUMENT_SLUGS_QUERY_RESULT>(DOCUMENT_SLUGS_QUERY);
+  return slugs.flatMap((slug) => (slug ? [{ params: { slug } }] : []));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+const document = await loadQuery<DOCUMENT_QUERY_RESULT>(DOCUMENT_QUERY, { slug });
+if (!document) return new Response(null, { status: 404 });
+
+const title = document.title ?? '';
+---
+
+<BaseLayout title={document.seo?.title || title} description={document.seo?.description ?? ''}>
+  <PageHeaderSection
+    breadcrumb={documentBreadcrumb(document.breadcrumb, title)}
+    title={document.heading || title}
+    intro={paragraphs(document.intro)}
+  />
+  <ProseSection body={document.body} />
+</BaseLayout>

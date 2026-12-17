@@ -1,0 +1,21 @@
+---
+import type { ListItemProps } from '@portabletext/astro/types';
+
+type Props = ListItemProps;
+
+const { node } = Astro.props;
+// Text that continues the previous item after a nested list: no number of its own, and `value`
+// repeats the number it continues so the items after it keep counting correctly
+const isContinuation = node.style === 'continuation';
+const continuesItem = (node as { continuesItem?: number }).continuesItem;
+---
+
+<li class={isContinuation ? 'list-continuation' : undefined} value={isContinuation ? continuesItem : undefined}><slot /></li>
+
+<style>
+  .list-continuation {
+    list-style: none;
+    /* In the original markup this text sits inside the previous item, without the gap between items */
+    margin-block-start: 0;
+  }
+</style>

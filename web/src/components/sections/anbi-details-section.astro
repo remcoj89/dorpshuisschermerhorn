@@ -1,17 +1,19 @@
 ---
+import RichText from '../ui/rich-text/rich-text.astro';
+
 interface Props {
   goalTitle: string;
   goal: string;
   policyTitle: string;
-  // Trusted HTML from our own content files (contains a link to the beleidsplan)
-  policyHtml: string;
+  // Portable Text from Sanity
+  policy: unknown[] | null | undefined;
   boardTitle: string;
   members: { naam: string; functie: string; email: string }[];
   rewardTitle: string;
   reward: string;
 }
 
-const { goalTitle, goal, policyTitle, policyHtml, boardTitle, members, rewardTitle, reward } =
+const { goalTitle, goal, policyTitle, policy, boardTitle, members, rewardTitle, reward } =
   Astro.props;
 ---
 
@@ -21,7 +23,7 @@ const { goalTitle, goal, policyTitle, policyHtml, boardTitle, members, rewardTit
       <h2>{goalTitle}</h2>
       <p>{goal}</p>
       <h2>{policyTitle}</h2>
-      <p set:html={policyHtml} />
+      <RichText value={policy} />
       <h2>{boardTitle}</h2>
       <ul>
         {members.map((member) => (

@@ -1,15 +1,19 @@
 ---
+import RichText from '../ui/rich-text/rich-text.astro';
+
 interface Props {
-  // Trusted HTML from our own content files (later: rendered Portable Text from Sanity)
-  bodyHtml: string;
+  // Portable Text from Sanity
+  body: unknown[] | null | undefined;
   alt?: boolean;
 }
 
-const { bodyHtml, alt = false } = Astro.props;
+const { body, alt = false } = Astro.props;
 ---
 
 <section class:list={['section', { 'section--alt': alt }]}>
   <div class="container">
-    <div class="prose" set:html={bodyHtml} />
+    <div class="prose">
+      <RichText value={body} />
+    </div>
   </div>
 </section>

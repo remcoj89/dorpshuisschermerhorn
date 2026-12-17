@@ -3,12 +3,23 @@ import BaseLayout from '../layout/baseLayout.astro';
 import PageHeaderSection from '../components/sections/page-header-section.astro';
 import ProseSection from '../components/sections/prose-section.astro';
 import BoardSection from '../components/sections/board-section.astro';
-import data from '../content/over-ons/nl.json';
-import bestuur from '../content/bestuur/nl.json';
+import { loadQuery, required } from '../sanity/client';
+import { ABOUT_QUERY } from '../sanity/queries';
+import type { ABOUT_QUERY_RESULT } from '../sanity/sanity.types';
+import { paragraphs } from '../lib/text';
+
+const data = await loadQuery<ABOUT_QUERY_RESULT>(ABOUT_QUERY);
+const page = required(data.page, 'Over ons');
+const title = page.header?.title ?? '';
+const members = data.board.map((member) => ({
+  naam: member.name ?? '',
+  functie: member.role ?? '',
+  email: member.email ?? '',
+}));
 ---
 
-<BaseLayout title={data.meta.title} description={data.meta.description}>
-  <PageHeaderSection {...data.header} />
-  <ProseSection {...data.story} />
-  <BoardSection {...data.board} members={bestuur.leden} />
+<BaseLayout title={page.seo?.title || title} description={page.seo?.description ?? ''}>
+  <PageHeaderSection title={title} intro={paragraphs(page.header?.intro)} />
+  <ProseSection body={page.story} />
+  <BoardSection id="bestuur" title={page.board?.title ?? ''} intro={page.board?.intro ?? ''} members={members} />
 </BaseLayout>

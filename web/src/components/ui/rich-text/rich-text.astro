@@ -1,0 +1,27 @@
+---
+import { PortableText } from '@portabletext/astro';
+import Callout from './callout.astro';
+import Table from './table.astro';
+import SourceBlock from './source-block.astro';
+import NumberedList from './numbered-list.astro';
+import NumberedListItem from './numbered-list-item.astro';
+import ContinuationBlock from './continuation-block.astro';
+import { annotateListContinuations } from '../../../lib/list-continuations';
+
+interface Props {
+  // Portable Text from Sanity (field type "richText" in the Studio)
+  value: unknown[] | null | undefined;
+}
+
+const { value } = Astro.props;
+const blocks = value ? annotateListContinuations(value as { _type: string }[]) : null;
+
+const components = {
+  type: { callout: Callout, table: Table },
+  block: { source: SourceBlock, continuation: ContinuationBlock },
+  list: { number: NumberedList },
+  listItem: { number: NumberedListItem },
+};
+---
+
+{blocks && <PortableText value={blocks as Parameters<typeof PortableText>[0]['value']} components={components} />}

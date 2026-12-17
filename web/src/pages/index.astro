@@ -5,13 +5,82 @@ import AnnouncementSection from '../components/sections/announcement-section.ast
 import GallerySection from '../components/sections/gallery-section.astro';
 import CardGridSection from '../components/sections/card-grid-section.astro';
 import VolunteerCtaSection from '../components/sections/volunteer-cta-section.astro';
-import data from '../content/homepage/nl.json';
+import { loadQuery, required } from '../sanity/client';
+import { imageProps } from '../sanity/image';
+import { HOME_QUERY } from '../sanity/queries';
+import type { HOME_QUERY_RESULT } from '../sanity/sanity.types';
+import { formatEventDate, getUpcomingEvent } from '../lib/event';
+import { resolveHref, toButtons } from '../lib/links';
+
+const data = await loadQuery<HOME_QUERY_RESULT>(HOME_QUERY);
+const page = required(data.page, 'Homepage');
+const { hero, gallery, focus, volunteer } = page;
+
+// On the static site "now" is the build time; a nightly rebuild removes expired events
+const event = getUpcomingEvent(data.events, new Date());
+const heroImage = imageProps(hero?.image, 1672);
+const asideHref = volunteer?.aside?.link ? resolveHref(volunteer.aside.link) : null;
+const [volunteerButton] = toButtons(volunteer?.button ? [volunteer.button] : []);
 ---
 
-<BaseLayout description={data.meta.description}>
-  <HeroSection {...data.hero} />
-  <AnnouncementSection {...data.announcement} />
-  <GallerySection {...data.gallery} />
-  <CardGridSection {...data.focus} />
-  <VolunteerCtaSection {...data.volunteer} />
+<BaseLayout description={page.seo?.description ?? ''}>
+  {
+    hero && heroImage && (
+      <HeroSection title={hero.title ?? ''} text={hero.text ?? ''} buttons={toButtons(hero.buttons)} image={heroImage} />
+    )
+  }
+  {
+    event && (
+      <AnnouncementSection
+        id="mededeling"
+        label={event.label ?? ''}
+        title={event.title ?? ''}
+        date={formatEventDate(event.start!)}
+        text={event.text ?? ''}
+        programTitle={event.programTitle ?? ''}
+        program={(event.program ?? []).map((entry) => ({
+          time: entry.time ?? undefined,
+          item: entry.item ?? '',
+          by: entry.by ?? undefined,
+        }))}
+      />
+    )
+  }
+  {
+    gallery && (
+      <GallerySection
+        id="impressies"
+        title={gallery.title ?? ''}
+        images={(gallery.images ?? []).flatMap((image) => {
+          const props = imageProps(image, 1672);
+          return props ? [{ ...props, caption: image.caption ?? '' }] : [];
+        })}
+        source={gallery.source ?? ''}
+      />
+    )
+  }
+  {
+    focus && (
+      <CardGridSection
+        title={focus.title ?? ''}
+        intro={focus.intro ?? ''}
+        cards={(focus.cards ?? []).map((card) => ({ title: card.title ?? '', text: card.text ?? '' }))}
+      />
+    )
+  }
+  {
+    volunteer && volunteerButton && volunteer.aside && asideHref && (
+      <VolunteerCtaSection
+        title={volunteer.title ?? ''}
+        text={volunteer.text ?? ''}
+        button={volunteerButton}
+        aside={{
+          id: 'anbi-teaser',
+          title: volunteer.aside.title ?? '',
+          text: volunteer.aside.text ?? '',
+          link: { label: volunteer.aside.link?.label ?? '', href: asideHref },
+        }}
+      />
+    )
+  }
 </BaseLayout>

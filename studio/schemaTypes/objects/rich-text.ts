@@ -13,6 +13,8 @@ export const richText = defineType({
         { title: 'Kop', value: 'h2' },
         { title: 'Subkop', value: 'h3' },
         { title: 'Bronvermelding (klein, grijs)', value: 'source' },
+        // Text after a nested list that still belongs to the numbered item above it (e.g. in the Statuten)
+        { title: 'Vervolg van vorig lid (zonder eigen nummer)', value: 'continuation' },
       ],
       lists: [
         { title: 'Opsomming', value: 'bullet' },
