@@ -27,6 +27,8 @@ export default defineConfig({
   adapter: isPreview ? netlify() : undefined,
   integrations: [draftModeRoutes, ...(isPreview ? [] : [sitemap()])],
   vite: {
+    // Build-time flag for code that differs between the two deployments (e.g. noindex on preview)
+    define: { 'import.meta.env.PREVIEW': JSON.stringify(isPreview) },
     optimizeDeps: {
       // Pre-bundle the Visual Editing overlays (and the CommonJS React they use); only `astro dev` needs this
       include: [

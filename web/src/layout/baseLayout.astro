@@ -28,6 +28,8 @@ const draftMode = draftPerspective(Astro) !== undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <!-- The preview deployment duplicates the live site; keep it out of search engines -->
+    {import.meta.env.PREVIEW && <meta name="robots" content="noindex, nofollow" />}
     <!-- Set before first paint to avoid a flash of the open mobile menu -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

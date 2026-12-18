@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly SANITY_API_READ_TOKEN?: string;
   // Studio that Visual Editing overlays link to (default http://localhost:3333)
   readonly SANITY_STUDIO_URL?: string;
+  // true on the preview deployment (set in astro.config.mjs from PREVIEW=true)
+  readonly PREVIEW: boolean;
 }
 
 interface ImportMeta {
