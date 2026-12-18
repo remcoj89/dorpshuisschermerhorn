@@ -4,12 +4,13 @@ import PageHeaderSection from '../components/sections/page-header-section.astro'
 import CardGridSection from '../components/sections/card-grid-section.astro';
 import CtaSection from '../components/sections/cta-section.astro';
 import { loadQuery, required } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { VOLUNTEERS_QUERY } from '../sanity/queries';
 import type { VOLUNTEERS_QUERY_RESULT } from '../sanity/sanity.types';
 import { toButtons } from '../lib/links';
 import { paragraphs } from '../lib/text';
 
-const page = required(await loadQuery<VOLUNTEERS_QUERY_RESULT>(VOLUNTEERS_QUERY), 'Vrijwilligers');
+const page = required(await loadQuery<VOLUNTEERS_QUERY_RESULT>(VOLUNTEERS_QUERY, {}, draftPerspective(Astro)), 'Vrijwilligers');
 const title = page.header?.title ?? '';
 ---
 

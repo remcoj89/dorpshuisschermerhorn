@@ -2,7 +2,11 @@
 import '../styles/global.css';
 import SiteHeader from '../components/layout/siteHeader.astro';
 import SiteFooter from '../components/layout/siteFooter.astro';
+import DisableDraftMode from '../components/layout/disableDraftMode.astro';
+import { VisualEditing } from '@sanity/astro/visual-editing';
+import { stegaClean } from '@sanity/client/stega';
 import site from '../content/site/nl.json';
+import { draftPerspective } from '../sanity/draft-mode';
 
 interface Props {
   // Page part of the <title>; omitted on the homepage
@@ -10,8 +14,11 @@ interface Props {
   description: string;
 }
 
-const { title, description } = Astro.props;
+// Draft mode puts invisible edit info in Sanity strings; keep it out of <head>
+const title = stegaClean(Astro.props.title);
+const description = stegaClean(Astro.props.description);
 const fullTitle = title ? `${title} | ${site.siteName}` : site.siteName;
+const draftMode = draftPerspective(Astro) !== undefined;
 ---
 
 <!doctype html>
@@ -31,6 +38,14 @@ const fullTitle = title ? `${title} | ${site.siteName}` : site.siteName;
       <slot />
     </main>
     <SiteFooter />
+    {
+      draftMode && (
+        <>
+          <VisualEditing enabled />
+          <DisableDraftMode />
+        </>
+      )
+    }
     <script>
       import '../scripts/main.js';
     </script>

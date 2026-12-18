@@ -4,11 +4,12 @@ import PageHeaderSection from '../components/sections/page-header-section.astro'
 import ProseSection from '../components/sections/prose-section.astro';
 import BoardSection from '../components/sections/board-section.astro';
 import { loadQuery, required } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { ABOUT_QUERY } from '../sanity/queries';
 import type { ABOUT_QUERY_RESULT } from '../sanity/sanity.types';
 import { paragraphs } from '../lib/text';
 
-const data = await loadQuery<ABOUT_QUERY_RESULT>(ABOUT_QUERY);
+const data = await loadQuery<ABOUT_QUERY_RESULT>(ABOUT_QUERY, {}, draftPerspective(Astro));
 const page = required(data.page, 'Over ons');
 const title = page.header?.title ?? '';
 const members = data.board.map((member) => ({

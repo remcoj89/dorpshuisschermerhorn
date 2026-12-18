@@ -5,12 +5,13 @@ import DataListSection from '../components/sections/data-list-section.astro';
 import AnbiDetailsSection from '../components/sections/anbi-details-section.astro';
 import DocumentListSection from '../components/sections/document-list-section.astro';
 import { loadQuery, required } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { ANBI_QUERY } from '../sanity/queries';
 import type { ANBI_QUERY_RESULT } from '../sanity/sanity.types';
 import { documentListHref } from '../lib/documents';
 import { paragraphs } from '../lib/text';
 
-const data = await loadQuery<ANBI_QUERY_RESULT>(ANBI_QUERY);
+const data = await loadQuery<ANBI_QUERY_RESULT>(ANBI_QUERY, {}, draftPerspective(Astro));
 const page = required(data.page, 'ANBI');
 const settings = required(data.settings, 'Instellingen');
 const title = page.header?.title ?? '';

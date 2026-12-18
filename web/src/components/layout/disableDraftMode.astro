@@ -1,0 +1,28 @@
+---
+// Exit link for draft mode, only when the preview is opened directly (not inside the Studio)
+---
+
+<a id="disable-draft-mode" href="/api/draft-mode/disable/" hidden>Conceptmodus verlaten</a>
+
+<script is:inline>
+  if (window.self === window.top) document.getElementById('disable-draft-mode')?.removeAttribute('hidden');
+</script>
+
+<style>
+  #disable-draft-mode {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background-color: #101112;
+    color: #fff;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  #disable-draft-mode[hidden] {
+    display: none;
+  }
+</style>

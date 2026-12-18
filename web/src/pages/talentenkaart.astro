@@ -4,6 +4,7 @@ import PageHeaderSection from '../components/sections/page-header-section.astro'
 import TeamsSection from '../components/sections/teams-section.astro';
 import TalentFormSection from '../components/sections/talent-form-section.astro';
 import { loadQuery, required } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { TALENT_CARD_QUERY } from '../sanity/queries';
 import type { TALENT_CARD_QUERY_RESULT } from '../sanity/sanity.types';
 import { paragraphs } from '../lib/text';
@@ -14,7 +15,7 @@ const FORM_ACTION =
   'https://script.google.com/macros/s/AKfycbypVSGVg9amktsTe7XQ44U16Qi91nqJd6IzC0ThW5xj74stukFEDtzZHuLN3Dwef95-/exec';
 const FORM_TITLE_ID = 'formulier-title';
 
-const data = await loadQuery<TALENT_CARD_QUERY_RESULT>(TALENT_CARD_QUERY);
+const data = await loadQuery<TALENT_CARD_QUERY_RESULT>(TALENT_CARD_QUERY, {}, draftPerspective(Astro));
 const page = required(data.page, 'Talentenkaart');
 const { header, teams: teamsIntro, form } = page;
 

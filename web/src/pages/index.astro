@@ -6,13 +6,14 @@ import GallerySection from '../components/sections/gallery-section.astro';
 import CardGridSection from '../components/sections/card-grid-section.astro';
 import VolunteerCtaSection from '../components/sections/volunteer-cta-section.astro';
 import { loadQuery, required } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { imageProps } from '../sanity/image';
 import { HOME_QUERY } from '../sanity/queries';
 import type { HOME_QUERY_RESULT } from '../sanity/sanity.types';
 import { formatEventDate, getUpcomingEvent } from '../lib/event';
 import { resolveHref, toButtons } from '../lib/links';
 
-const data = await loadQuery<HOME_QUERY_RESULT>(HOME_QUERY);
+const data = await loadQuery<HOME_QUERY_RESULT>(HOME_QUERY, {}, draftPerspective(Astro));
 const page = required(data.page, 'Homepage');
 const { hero, gallery, focus, volunteer } = page;
 

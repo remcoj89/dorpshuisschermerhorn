@@ -4,6 +4,7 @@ import BaseLayout from '../layout/baseLayout.astro';
 import PageHeaderSection from '../components/sections/page-header-section.astro';
 import ProseSection from '../components/sections/prose-section.astro';
 import { loadQuery } from '../sanity/client';
+import { draftPerspective } from '../sanity/draft-mode';
 import { DOCUMENT_QUERY, DOCUMENT_SLUGS_QUERY } from '../sanity/queries';
 import type { DOCUMENT_QUERY_RESULT, DOCUMENT_SLUGS_QUERY_RESULT } from '../sanity/sanity.types';
 import { documentBreadcrumb } from '../lib/documents';
@@ -16,7 +17,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { slug } = Astro.params;
-const document = await loadQuery<DOCUMENT_QUERY_RESULT>(DOCUMENT_QUERY, { slug });
+const document = await loadQuery<DOCUMENT_QUERY_RESULT>(DOCUMENT_QUERY, { slug }, draftPerspective(Astro));
 if (!document) return new Response(null, { status: 404 });
 
 const title = document.title ?? '';

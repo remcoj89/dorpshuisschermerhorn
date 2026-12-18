@@ -1,10 +1,11 @@
 ---
 import { loadQuery, required } from '../../sanity/client';
+import { draftPerspective } from '../../sanity/draft-mode';
 import { SETTINGS_QUERY } from '../../sanity/queries';
 import type { SETTINGS_QUERY_RESULT } from '../../sanity/sanity.types';
 import { resolveHref } from '../../lib/links';
 
-const settings = required(await loadQuery<SETTINGS_QUERY_RESULT>(SETTINGS_QUERY), 'Instellingen');
+const settings = required(await loadQuery<SETTINGS_QUERY_RESULT>(SETTINGS_QUERY, {}, draftPerspective(Astro)), 'Instellingen');
 const lines = (text: string | null) => (text ?? '').split('\n').filter(Boolean);
 const footerLinks = (settings.footerLinks ?? []).flatMap((link) => {
   const href = resolveHref(link);
