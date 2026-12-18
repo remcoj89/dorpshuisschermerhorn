@@ -1,6 +1,6 @@
 # Voortgang: Dorpshuis Schermerhorn naar Astro + Sanity
 
-_Bijgewerkt: vrijdag 18 december 2026. Volgende stap: fase 6 (publicatieflow)._
+_Bijgewerkt: vrijdag 18 december 2026. Fase 6 (build-only) klaar; volgende stap: fase 7 (afronding voor de klant)._
 
 ## Doel
 
@@ -17,6 +17,7 @@ wijzigingen live zien voordat ze publiceren.
 | Datasets | Eén dataset `production`; concepten zijn de staging-laag |
 | Hosting | Nu Netlify. Live-site later naar Hostinger; preview blijft op Netlify (Hostinger draait geen Node) |
 | Build-trigger | Via GitHub Actions (Sanity-webhook + nachtelijke build), zodat de verhuizing naar Hostinger alleen het deploydoel verandert |
+| Live-hosting | De live site gaat bij de livegang naar Hostinger; tot dan bouwt de workflow alleen (geen deploy) en blijven de Netlify-instellingen van de live site ongewijzigd |
 | Sanity-organisatie | "Remco Jonk" (later eventueel overdragen aan de stichting) |
 | Contentmodel | Vaste velden per pagina (geen vrije page-builder) |
 | Alleen-lezen | Alleen de Statuten (vergrendeld; alleen beheerders kunnen wijzigen, depubliceren of verwijderen) |
@@ -54,6 +55,7 @@ wijzigingen live zien voordat ze publiceren.
 | 5 | Oude HTML-site naar `archief/html-site/`; `netlify.toml` (bouwen vanuit `web/`) | `0e25333`, `cd25e75` |
 | 5 | Ongebruikt footer-deel uit `web/src/content/site/nl.json`; `noindex` op de previewsite | `14b2286`, `fd60cd3` |
 | 5 | Netlify-previewsite live; CORS ingesteld; Studio wijst naar de previewsite; door Remco getest in de Studio | – |
+| 6 | GitHub Actions-workflow `.github/workflows/live-site.yml`: test + build van de live site (alleen gepubliceerde content), artifact `live-site`; nog geen deploy | `82f1edc` |
 
 Controle fase 4 (gebouwd uit de concepten): alle pagina's behalve de homepage over de volledige lengte
 pixel-identiek, desktop en mobiel. Homepage: alleen het verlopen blok "Informatieavond" is weg.
@@ -63,6 +65,9 @@ Controle fase 5: website 45 tests, Studio 28 tests, type-checks 0 fouten. Op de 
 oude `.html`-links sturen door, conceptroutes reageren (401 zonder geheim), gewoon bezoek en een zelfgezette
 perspectief-cookie tonen geen concepten, conceptmodus geeft bewerkinfo zonder vervuilde `<title>`/`<meta>`.
 De live build bevat geen conceptroutes, geen `noindex` en laadt geen Visual Editing-code.
+
+Controle fase 6: eerste run van de workflow (push naar `astro-sanity`) geslaagd in 1 minuut: 45 tests, 9 pagina's,
+artifact `live-site` (1,3 MB). https://github.com/remcoj89/dorpshuisschermerhorn/actions/runs/50270266426
 
 ## Hoe Visual Editing werkt (ook als template)
 
@@ -83,20 +88,37 @@ De live build bevat geen conceptroutes, geen `noindex` en laadt geen Visual Edit
 
 ## Vervolgstappen
 
-### Fase 6: publicatieflow
-- GitHub Actions-workflow: build + deploy van de live-site
-- Sanity-webhook bij publiceren → GitHub Actions
-- Nachtelijke build (cron), zodat verlopen mededelingen verdwijnen
+### Fase 6: publicatieflow (build-only klaar)
+
+Workflow `.github/workflows/live-site.yml` ("Live-site bouwen"): `npm ci` → `npm test` → `npm run build` in `web/`,
+resultaat als artifact (7 dagen). Een lopende build wordt afgebroken als er een nieuwe binnenkomt.
+
+| Trigger | Wanneer | Actief? |
+|---|---|---|
+| `repository_dispatch` (`sanity-publish`) | Na publiceren in Sanity (webhook) | Pas na merge naar `master` |
+| `schedule` (`0 2 * * *`) | Elke nacht 02:00 UTC (03:00 winter / 04:00 zomer) | Pas na merge naar `master` |
+| `workflow_dispatch` | Knop "Run workflow" in GitHub | Pas na merge naar `master` |
+| `push` naar `astro-sanity` | Wijzigingen in `web/` of de workflow | Nu; weghalen na de merge |
+
+**Sanity-webhook (aanmaken bij de livegang)** – sanity.io/manage → project `4tjgoeqr` → API → Webhooks → Create:
+- URL: `https://api.github.com/repos/remcoj89/dorpshuisschermerhorn/dispatches`
+- Dataset `production`; trigger on Create, Update, Delete; drafts **niet** aanvinken
+- HTTP-methode POST; projection: `{"event_type": "sanity-publish"}`
+- Headers: `Accept: application/vnd.github+json` en `Authorization: Bearer <GitHub-token>`
+- GitHub-token: fine-grained, alleen deze repo, permissie *Contents: Read and write*
 
 ### Fase 7: afronding voor de klant
 - Klant uitnodigen als *Editor* in Sanity
 - Korte handleiding (teksten, afbeeldingen, mededelingen, publiceren, preview)
 
-### Fase 8: livegang
-- Branch `astro-sanity` mergen naar `master` (`netlify.toml` zorgt dat de live site vanuit `web/` bouwt)
-- Live Netlify-site: alleen `PUBLIC_SANITY_PROJECT_ID` en `PUBLIC_SANITY_DATASET` (géén `PREVIEW`, géén token); redirects controleren (QR-code Talentenkaart)
+### Fase 8: livegang (naar Hostinger)
+- Branch `astro-sanity` mergen naar `master`; daarna zijn de nachtelijke build, de knop en de webhook actief
+- Deploystap naar Hostinger toevoegen aan de workflow (SSH/FTP, gegevens als GitHub-secrets); `.htaccess` voor de oude `.html`-redirects (QR-code Talentenkaart)
+- Sanity-webhook aanmaken (zie fase 6)
+- Oplossing voor de 60-dagenregel: de repo is openbaar, GitHub zet geplande workflows uit na 60 dagen zonder activiteit
+- `push`-trigger voor `astro-sanity` uit de workflow halen
+- `netlify.toml` zorgt dat Netlify vanuit `web/` bouwt; de previewsite blijft op Netlify
 - Eventueel eigen domein voor de preview (bv. `preview.dorpshuisschermerhorn.nl`): dan CORS, `SANITY_STUDIO_PREVIEW_URL` en Studio-deploy bijwerken
-- Later: verhuizing live-site naar Hostinger (`.htaccess` voor redirects, deploy via GitHub Actions)
 
 ## Aandachtspunten
 
