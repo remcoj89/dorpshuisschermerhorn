@@ -1,0 +1,9 @@
+# The website is the Astro app in web/; the Studio (studio/) is deployed to Sanity separately.
+# Per-site environment variables (PREVIEW, SANITY_API_READ_TOKEN, …) stay in the Netlify UI.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"          # relative to base: web/dist
+
+[build.environment]
+  NODE_VERSION = "22"
