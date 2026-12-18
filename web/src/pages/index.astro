@@ -7,19 +7,24 @@ import CardGridSection from '../components/sections/card-grid-section.astro';
 import VolunteerCtaSection from '../components/sections/volunteer-cta-section.astro';
 import { loadQuery, required } from '../sanity/client';
 import { draftPerspective } from '../sanity/draft-mode';
+import { editAttribute } from '../sanity/edit-attribute';
 import { imageProps } from '../sanity/image';
 import { HOME_QUERY } from '../sanity/queries';
 import type { HOME_QUERY_RESULT } from '../sanity/sanity.types';
 import { formatEventDate, getUpcomingEvent } from '../lib/event';
 import { resolveHref, toButtons } from '../lib/links';
 
-const data = await loadQuery<HOME_QUERY_RESULT>(HOME_QUERY, {}, draftPerspective(Astro));
+const perspective = draftPerspective(Astro);
+const data = await loadQuery<HOME_QUERY_RESULT>(HOME_QUERY, {}, perspective);
 const page = required(data.page, 'Homepage');
 const { hero, gallery, focus, volunteer } = page;
 
 // On the static site "now" is the build time; a nightly rebuild removes expired events
 const event = getUpcomingEvent(data.events, new Date());
-const heroImage = imageProps(hero?.image, 1672);
+// Singleton: its _id is its type name
+const HOME = { id: 'homePage', type: 'homePage' };
+const heroProps = imageProps(hero?.image, 1672);
+const heroImage = heroProps && { ...heroProps, editAttribute: editAttribute(perspective, HOME, 'hero.image') };
 const asideHref = volunteer?.aside?.link ? resolveHref(volunteer.aside.link) : null;
 const [volunteerButton] = toButtons(volunteer?.button ? [volunteer.button] : []);
 ---
@@ -54,7 +59,9 @@ const [volunteerButton] = toButtons(volunteer?.button ? [volunteer.button] : [])
         title={gallery.title ?? ''}
         images={(gallery.images ?? []).flatMap((image) => {
           const props = imageProps(image, 1672);
-          return props ? [{ ...props, caption: image.caption ?? '' }] : [];
+          if (!props) return [];
+          const edit = editAttribute(perspective, HOME, ['gallery', 'images', { _key: image._key }]);
+          return [{ ...props, caption: image.caption ?? '', editAttribute: edit }];
         })}
         source={gallery.source ?? ''}
       />

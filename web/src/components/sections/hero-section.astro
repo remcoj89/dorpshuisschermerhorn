@@ -6,7 +6,8 @@ interface Props {
   title: string;
   text: string;
   buttons: { label: string; href: string; variant: string }[];
-  image: { src: string; width: number; height?: number; alt: string };
+  // editAttribute: data-sanity value for Visual Editing (draft mode only)
+  image: { src: string; width: number; height?: number; alt: string; editAttribute?: string };
 }
 
 const { title, text, buttons, image } = Astro.props;
@@ -30,6 +31,7 @@ const { title, text, buttons, image } = Astro.props;
       height={image.height}
       fetchpriority="high"
       alt={image.alt}
+      data-sanity={image.editAttribute}
     />
   </div>
 </section>
