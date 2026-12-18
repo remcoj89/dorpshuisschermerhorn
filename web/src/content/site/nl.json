@@ -7,23 +7,5 @@
     { "label": "Vrijwilligers", "href": "/vrijwilligers/" },
     { "label": "Talentenkaart", "href": "/talentenkaart/" },
     { "label": "ANBI", "href": "/anbi/", "childPaths": ["/beleidsplan/"] }
-  ],
-  "footer": {
-    "orgName": "Stichting Dorpshuis Schermerhorn",
-    "visitAddress": ["Oosteinde 6", "1636 XV Schermerhorn"],
-    "postalAddress": {
-      "label": "Postadres tijdens de bouw:",
-      "lines": ["Oosteinde 12", "1636 XV Schermerhorn"]
-    },
-    "contactEmail": "info@dorpshuisschermerhorn.nl",
-    "documentsNav": [
-      { "label": "ANBI-gegevens", "href": "/anbi/" },
-      { "label": "Statuten", "href": "/statuten/" },
-      { "label": "Beleidsplan", "href": "/beleidsplan/" },
-      { "label": "Brainstorm 2026–2035", "href": "/brainstorm-2026-2035/" }
-    ],
-    "kvk": "42159837",
-    "rsin": "869976679",
-    "privacyLink": { "label": "Privacyverklaring", "href": "/privacyverklaring/" }
-  }
+  ]
 }
