@@ -1,0 +1,55 @@
+# Builds the static live site from the published content in Sanity.
+# Deploying comes later (fase 8, Hostinger): until then the result is kept as a downloadable artifact.
+name: Live-site bouwen
+
+on:
+  # Sanity webhook after publishing (only fires for the workflow on the default branch, master)
+  repository_dispatch:
+    types: [sanity-publish]
+  # Nightly, so expired announcements disappear without anyone publishing.
+  # GitHub cron runs in UTC: 02:00 UTC = 03:00 in winter, 04:00 in summer (Amsterdam).
+  schedule:
+    - cron: '0 2 * * *'
+  # "Run workflow" button in the Actions tab
+  workflow_dispatch:
+  # Until the merge to master: check every push to the migration branch
+  push:
+    branches: [astro-sanity]
+    paths: ['web/**', '.github/workflows/live-site.yml']
+
+# Several publishes in a row: only the newest build matters
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      PUBLIC_SANITY_PROJECT_ID: 4tjgoeqr
+      PUBLIC_SANITY_DATASET: production
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      # Static output with published content only: no PREVIEW, no token
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: live-site
+          path: web/dist
+          retention-days: 7
