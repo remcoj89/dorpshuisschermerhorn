@@ -7,8 +7,31 @@ import { UserIcon } from '@sanity/icons/User';
 import { UsersIcon } from '@sanity/icons/Users';
 import { PAGE_SINGLETONS } from '../lib/singletons';
 
-export const structure: StructureResolver = (S) =>
-  S.list()
+export const structure: StructureResolver = (S) => {
+  const singleton = (type: string, title: string) =>
+    S.document().schemaType(type).documentId(type).title(title);
+
+  // Announcements are separate documents, but they only appear on the homepage
+  const homepage = S.listItem()
+    .title('Homepage')
+    .schemaType('homePage')
+    .child(
+      S.list()
+        .title('Homepage')
+        .items([
+          S.listItem().title('Pagina-inhoud').schemaType('homePage').child(singleton('homePage', 'Homepage')),
+          S.documentTypeListItem('event')
+            .title('Mededelingen')
+            .icon(BellIcon)
+            .child(
+              S.documentTypeList('event')
+                .title('Mededelingen')
+                .defaultOrdering([{ field: 'start', direction: 'desc' }])
+            ),
+        ])
+    );
+
+  return S.list()
     .title('Website')
     .items([
       S.listItem()
@@ -19,23 +42,14 @@ export const structure: StructureResolver = (S) =>
             .title("Pagina's")
             .items(
               PAGE_SINGLETONS.map(({ type, title }) =>
-                S.listItem()
-                  .title(title)
-                  .schemaType(type)
-                  .child(S.document().schemaType(type).documentId(type).title(title))
+                type === 'homePage'
+                  ? homepage
+                  : S.listItem().title(title).schemaType(type).child(singleton(type, title))
               )
             )
         ),
       S.documentTypeListItem('documentPage').title('Documenten').icon(DocumentTextIcon),
       S.divider(),
-      S.documentTypeListItem('event')
-        .title('Mededelingen')
-        .icon(BellIcon)
-        .child(
-          S.documentTypeList('event')
-            .title('Mededelingen')
-            .defaultOrdering([{ field: 'start', direction: 'desc' }])
-        ),
       S.documentTypeListItem('boardMember')
         .title('Bestuur')
         .icon(UserIcon)
@@ -58,3 +72,4 @@ export const structure: StructureResolver = (S) =>
         .icon(CogIcon)
         .child(S.document().schemaType('siteSettings').documentId('siteSettings').title('Instellingen')),
     ]);
+};
